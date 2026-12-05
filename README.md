@@ -1,6 +1,6 @@
 # Louvain for Claude
 
-![Louvain](assets/mark-blue.svg)
+<img src="assets/icon.png" alt="Louvain" width="96">
 
 Louvain is your company's memory: your mail, documents, chats and calendar, and the facts recorded from them. It is fenced to exactly what you are permitted to see.
 
@@ -133,6 +133,6 @@ Test before submitting, and again after any change to a skill. Each step either 
 
 ## For maintainers
 
-See [`RELEASING.md`](RELEASING.md) and [`CHANGELOG.md`](CHANGELOG.md). CI validates the manifests on every push (`.github/workflows/validate.yml`).
+See [`RELEASING.md`](RELEASING.md) and [`CHANGELOG.md`](CHANGELOG.md). Validate the manifests with `claude plugin validate --strict .` before every release.
 
 The Louvain mark in `assets/` is Louvain's own. No other company's logo is used anywhere in this repository.

@@ -2,7 +2,7 @@
   "$schema": "https://code.claude.com/schemas/plugin.json",
   "name": "louvain",
   "displayName": "Louvain",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ask your company's memory from Claude: answers checked against your own mail, documents and chats, and fenced to exactly what you are permitted to see.",
   "author": {
     "name": "Louvain AI Ltd",
