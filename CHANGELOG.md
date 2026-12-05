@@ -6,6 +6,10 @@ release raises it.
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-05
+
+- The manifest names no image: the listing icon is set on the directory's Listing page instead, because the directory refuses a manifest-named image from an organisation it has not verified.
+
 ## [1.0.2] - 2026-12-05
 
 - The listing icon moves beside the manifest, where the directory reads it; the old artwork folder is gone.
