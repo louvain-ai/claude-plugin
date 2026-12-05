@@ -1,6 +1,5 @@
 # Louvain for Claude
 
-<img src="assets/icon.png" alt="Louvain" width="96">
 
 Louvain is your company's memory: your mail, documents, chats and calendar, and the facts recorded from them. It is fenced to exactly what you are permitted to see.
 
@@ -135,4 +134,4 @@ Test before submitting, and again after any change to a skill. Each step either 
 
 See [`RELEASING.md`](RELEASING.md) and [`CHANGELOG.md`](CHANGELOG.md). Validate the manifests with `claude plugin validate --strict .` before every release.
 
-The Louvain mark in `assets/` is Louvain's own. No other company's logo is used anywhere in this repository.
+No company's logo or artwork is kept in this repository.

@@ -6,9 +6,13 @@ release raises it.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-05
+
+- The listing icon moves beside the manifest, where the directory reads it; the old artwork folder is gone.
+
 ## [1.0.1] - 2026-12-05
 
-- The repository holds only file types the Claude directory accepts: the SVG artwork and the CI workflow are removed, and the README shows the PNG icon.
+- The repository holds only file types the Claude directory accepts: the vector artwork and the CI workflow are removed.
 
 ## [1.0.0] - 2026-11-05
 
@@ -17,7 +21,7 @@ First public release.
 - Licensed by Louvain AI Ltd.
 - Claude asks before each save or other change it makes in Louvain, because Louvain's tools now declare every change.
 - The approval screen's switch is **Make changes for you**, and the README lists what it allows.
-- A 1024 px square icon (`assets/icon.png`), and the privacy policy URL stated in the manifest.
+- A square listing icon, and the privacy policy URL stated in the manifest.
 - The `louvain` skill says what `fast` does and which files `louvain_update` reaches, as the server has them.
 
 ## [0.1.0] - 2026-09-26
