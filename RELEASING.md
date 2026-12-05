@@ -6,7 +6,7 @@ The plugin reaches people three ways, and one release reaches all of them:
 - **This repository as a Claude Code marketplace.** Users get the new version with `claude plugin update louvain@louvain`, or automatically if they turned auto-update on.
 - **ChatGPT.** ChatGPT does not read this repository. Its app is the MCP server itself, so a server change reaches it directly. A change to what the app's listing says goes through OpenAI's portal.
 
-So **a merge to `main` is a release.** Protect `main`: require a pull request. The repository holds only Markdown and JSON: the directory refuses scripts, workflows and any image a manifest or command names, from organisations that are not verified. The listing's icon is set in the developer portal, not in the manifest.
+So **a merge to `main` is a release.** Protect `main`: require a pull request. The repository holds only Markdown, JSON and the listing icon beside the manifest: the directory refuses scripts, workflows, and images kept anywhere else, from organisations that are not verified.
 
 ## Cutting a release
 

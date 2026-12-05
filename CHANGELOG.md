@@ -8,7 +8,7 @@ release raises it.
 
 ## [1.0.2] - 2026-12-05
 
-- No image in the repository, and none named by the manifest: the directory refuses a manifest that names an image from an organisation it has not verified. The listing's icon is set in the developer portal.
+- The listing icon moves beside the manifest, where the directory reads it; the old artwork folder is gone.
 
 ## [1.0.1] - 2026-12-05
 
