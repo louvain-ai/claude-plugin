@@ -6,6 +6,10 @@ release raises it.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-05
+
+- The repository holds only file types the Claude directory accepts: the SVG artwork and the CI workflow are removed, and the README shows the PNG icon.
+
 ## [1.0.0] - 2026-11-05
 
 First public release.

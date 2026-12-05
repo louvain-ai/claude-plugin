@@ -6,7 +6,7 @@ The plugin reaches people three ways, and one release reaches all of them:
 - **This repository as a Claude Code marketplace.** Users get the new version with `claude plugin update louvain@louvain`, or automatically if they turned auto-update on.
 - **ChatGPT.** ChatGPT does not read this repository. Its app is the MCP server itself, so a server change reaches it directly. A change to what the app's listing says goes through OpenAI's portal.
 
-So **a merge to `main` is a release.** Protect `main`: require a pull request and a green `validate` check.
+So **a merge to `main` is a release.** Protect `main`: require a pull request. The repository holds only Markdown, JSON and PNG: the directory refuses scripts, workflows and SVG from organisations that are not verified.
 
 ## Cutting a release
 
@@ -25,7 +25,7 @@ So **a merge to `main` is a release.** Protect `main`: require a pull request an
    claude plugin validate --strict .
    claude plugin marketplace add ./ && claude plugin install louvain@louvain   # then try /louvain:whoami
    ```
-5. **Merge.** Open a pull request, wait for `validate`, and merge.
+5. **Merge.** Open a pull request with the step 4 output, and merge.
 6. **Tag.**
    ```bash
    claude plugin tag --push      # creates louvain--v<version>
