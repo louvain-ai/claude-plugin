@@ -1,10 +1,13 @@
 # Changelog
 
-This project follows [Semantic Versioning](https://semver.org/). The version in
-`.claude-plugin/plugin.json` is the release. Users stay on a version until it changes, so every
-release raises it.
+This project follows Semantic Versioning. The version in the plugin's manifest is the release.
+People stay on a version until it changes, so every release raises it.
 
 ## [Unreleased]
+
+## [1.0.4] - 2026-12-11
+
+- Meets the directory's text policy: maintainer notes and release steps leave the plugin, the privacy notes join the main page, and the manifests carry no email address or schema address.
 
 ## [1.0.3] - 2026-12-05
 
@@ -24,15 +27,15 @@ First public release.
 
 - Licensed by Louvain AI Ltd.
 - Claude asks before each save or other change it makes in Louvain, because Louvain's tools now declare every change.
-- The approval screen's switch is **Make changes for you**, and the README lists what it allows.
-- A square listing icon, and the privacy policy URL stated in the manifest.
+- The approval screen's switch is **Make changes for you**, and the main page lists what it allows.
+- A square listing icon, and the privacy policy address stated in the manifest.
 - The `louvain` skill says what `fast` does and which files `louvain_update` reaches, as the server has them.
 
 ## [0.1.0] - 2026-09-26
 
 First release, before directory submission.
 
-- Louvain's MCP server at `https://louvain.ai/api/mcp`. Sign-in is OAuth in the browser; the plugin holds no credentials.
+- Louvain's MCP server. Sign-in is OAuth in the browser; the plugin holds no passwords or keys.
 - `louvain` skill: when to ask Louvain, how to read its answers (refusals, inferred text, dated state, agent-saved files), and when saving is allowed.
 - `/louvain:ask`, `/louvain:save` and `/louvain:whoami`.
-- Marketplace file, so Claude Code can install from this repository.
+- Marketplace file, so Claude Code can add the plugin from this repository.

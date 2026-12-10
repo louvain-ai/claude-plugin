@@ -24,7 +24,7 @@ Every figure, date and name in a Louvain answer has been checked against the sou
 
 The `/louvain:` commands work in Claude Code and Cowork. On claude.ai the skills load, and Claude applies them when they fit.
 
-## Install
+## Getting started
 
 You need a Louvain account. Sign up or sign in at [louvain.ai](https://louvain.ai).
 
@@ -45,13 +45,13 @@ claude plugin install louvain@louvain
 
 Then run `/mcp` in Claude Code, choose **louvain** and pick **Authenticate**. Your browser opens Louvain's approval page.
 
-If you already added Louvain by hand with `claude mcp add`, remove that entry with `claude mcp remove louvain`, so that Claude sees one set of Louvain tools, not two.
+If you already added Louvain by hand, remove that entry with `claude mcp remove louvain`, so that Claude sees one set of Louvain tools, not two.
 
 ### Approving the connection
 
 Louvain's approval page states what the connection may do:
 
-- **Read.** It reads exactly what you can read. It cannot see your colleagues' sources, change a setting, invite anyone, or act with your role, even if you are an owner.
+- **Read.** It reads exactly what you can read. It cannot see your colleagues' sources, change workspace options, invite anyone, or act with your role, even if you are an owner.
 - **Make changes for you** is optional and **off unless you turn it on**. With it, Claude can work as you, labelled as an AI agent, in your private *Saved by agents* space and in spaces you edit whose admin hasn't blocked agents:
   - save, copy, move and rename files and folders, and save new versions of files, with earlier versions kept;
   - post in a file's discussion and change your plate;
@@ -63,24 +63,26 @@ The connection lasts 30 days, then Louvain asks you to approve again. It ends at
 
 ### Self-hosted Louvain
 
-This plugin points at the hosted service, `louvain.ai`. For your own deployment, connect Claude to your server's URL directly:
+This plugin points at the hosted service, `louvain.ai`. For your own deployment, connect Claude to your server directly instead, using your server's address followed by `/api/mcp`:
 
-- **Claude Code:** `claude mcp add --transport http louvain https://<your-louvain>/api/mcp`
-- **Claude (web, desktop):** go to **Settings → Connectors → Add custom connector** and paste `https://<your-louvain>/api/mcp`.
+- **Claude Code:** add it with `claude mcp add` as an HTTP server named `louvain`.
+- **Claude (web, desktop):** add it as a custom connector under **Connectors**.
 
-## What this plugin runs, sends and stores
+## Privacy: what this plugin runs, sends and stores
 
-This plugin is text: four skills and one server address. It runs no code on your computer, installs no packages, reads no environment variables and contains no credentials.
+This plugin is text: four skills and one server address. It runs no code on your computer, adds no packages and holds no passwords or keys.
 
 - **Where it connects.** One place: `https://louvain.ai/api/mcp`, plus Louvain's sign-in pages on `louvain.ai`. Claude connects only when you have connected Louvain.
-- **What Louvain receives.** The arguments of each tool call Claude makes, for example your question or a search phrase. Louvain does not receive your conversation.
+- **What Louvain receives.** The arguments of each tool call Claude makes, for example your question, a search phrase or a document id. Louvain does not receive your conversation with Claude, Claude's memory or your chat history.
 - **What Louvain keeps.**
   - Every question and answer, in your answer history. Only you can see the words of your questions. Your workspace's administrators see counts, refusals, response times and feedback, never the words.
   - Files you asked Claude to save. They are labelled as written by an agent, and only the readers of the space they were saved in can see them.
-  - A record that the connection was approved and when it was last used.
-- **Sign-in.** Uses OAuth in your browser. Your Louvain password never reaches Claude or this plugin.
+  - A record, in the workspace's audit log, of when the connection was approved, when it was last used and when it ended.
+- **How long.** Answer history and saved files are kept for as long as your workspace keeps them; your workspace's administrators and Louvain's policy decide that. Disconnecting ends access at once. Files Claude saved are kept unless you choose to remove them when you disconnect.
+- **Sharing.** Louvain does not sell or share your data. The subprocessors that host and run the service are listed on Louvain's [subprocessors page](https://louvain.ai/subprocessors).
+- **Sign-in.** Uses OAuth in your browser. Your Louvain password never reaches Claude or this plugin, and Claude keeps the sign-in in its own secure storage.
 
-Privacy policy: <https://louvain.ai/privacy>. See also [`PRIVACY.md`](PRIVACY.md).
+Read Louvain's [privacy policy](https://louvain.ai/privacy). Privacy questions: privacy@louvain.ai.
 
 ## Disconnecting
 
@@ -92,46 +94,4 @@ Privacy policy: <https://louvain.ai/privacy>. See also [`PRIVACY.md`](PRIVACY.md
 
 - Support: support@louvain.ai
 - Security: security@louvain.ai
-- Documentation: <https://louvain.ai/docs/agents>
-
-## Testing the plugin against louvain.ai
-
-Test before submitting, and again after any change to a skill. Each step either passes or names what broke.
-
-1. **Validate the files.**
-   ```bash
-   claude plugin validate --strict .
-   ```
-   It prints a ✔.
-2. **Load this checkout in Claude Code**, without installing it:
-   ```bash
-   claude --plugin-dir .
-   ```
-   To see what it loads first, run `claude --plugin-dir . plugin details louvain`. It lists four skills (`ask`, `louvain`, `save`, `whoami`) and one MCP server. If you had added Louvain by hand, run `claude mcp remove louvain` first, so that the tools you test are the plugin's.
-3. **Sign in.** Run `/mcp`, choose **louvain** and pick **Authenticate**. Your browser opens Louvain's approval page. It should:
-   - name the client as a program on this computer;
-   - list what it may read;
-   - show **Make changes for you** turned off.
-
-   Turn it on only if you want to test saving, then approve. `/mcp` then shows louvain as connected.
-4. **Check the connection.** Run `/louvain:whoami`. It should name you and your workspace and show a readable-source count above 0. A count of 0 means your sources haven't finished connecting.
-5. **Ask.** Run `/louvain:ask` with something your sources know, then with something they don't.
-   - The first answer cites its sources.
-   - The second is a plain refusal that lists what the sources do establish, and Claude does not rephrase and retry.
-6. **Let the skill choose.** Without a slash command, ask an ordinary question about your work, such as "who owns the Acme renewal?". Claude should call `louvain_ask` before searching the web.
-7. **Save**, if you turned saving on. Run `/louvain:save Test note`. Claude confirms the title and the private space before saving. The file then appears in Louvain under **Saved by agents**, labelled as written by an agent.
-8. **Disconnect.** In Louvain, go to **Connections → Agents → Disconnect**. The next `/louvain:whoami` fails to authorise, which proves that disconnecting takes effect at once.
-
-**On claude.ai.** A plugin can only be added there from a marketplace, the directory or an upload. Before this repository is public, zip it and use **Customize → Plugins → Add → Upload plugin**. Then connect Louvain on the plugin's **Connectors** tab and repeat steps 4–7 in a chat. Hooks and agents don't load in chat, and this plugin has neither.
-
-**In ChatGPT (developer mode).** ChatGPT connects to the server itself; the skills are a separate submission.
-- Go to **Settings → Security and login → Developer mode**, turn it on, then add `https://louvain.ai/api/mcp` under **Plugins**.
-- Sign in. If ChatGPT asks for identity, the approval page shows "Know it's you" and "See your email address" as plain lines.
-- Then repeat steps 4–5 by asking in chat.
-- Check whether the save tools appear. That is still unconfirmed for ChatGPT.
-
-## For maintainers
-
-See [`RELEASING.md`](RELEASING.md) and [`CHANGELOG.md`](CHANGELOG.md). Validate the manifests with `claude plugin validate --strict .` before every release.
-
-No company's logo or artwork is kept in this repository.
+- Documentation: [Louvain for agents](https://louvain.ai/docs/agents)
