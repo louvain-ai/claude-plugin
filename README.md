@@ -18,8 +18,8 @@ Every figure, date and name in a Louvain answer has been checked against the sou
 |---|---|
 | **Louvain tools** | Louvain's MCP server, at `https://louvain.ai/api/mcp`. |
 | **Guidance skill** | Tells Claude when to reach for Louvain and how to read its answers. |
-| `/louvain:ask <question>` | Ask a question and get a verified answer with its sources. |
-| `/louvain:save [title]` | Save something Claude wrote for you to your private *Saved by agents* space. |
+| `/louvain:ask`, then your question | Ask a question and get a verified answer with its sources. |
+| `/louvain:save`, with a title if you like | Save something Claude wrote for you to your private *Saved by agents* space. |
 | `/louvain:whoami` | Check the connection: who it acts for, what it can read, whether it can save. |
 
 The `/louvain:` commands work in Claude Code and Cowork. On claude.ai the skills load, and Claude applies them when they fit.
@@ -34,25 +34,22 @@ You need a Louvain account. Sign up or sign in at [louvain.ai](https://louvain.a
 2. On the plugin's **Connectors** tab, connect Louvain.
 3. A Louvain window opens. Sign in and approve.
 
-A plugin you add on claude.ai also appears in Claude Code when you sign in there, as `louvain@synced`.
+A plugin you add on claude.ai also appears in Claude Code when you sign in there with the same account.
 
 ### Claude Code, from this repository
 
-```bash
-claude plugin marketplace add louvain-ai/claude-plugin
-claude plugin install louvain@louvain
-```
+In Claude Code, open `/plugin`, add `louvain-ai/claude-plugin` as a marketplace, then add **louvain** from it.
 
 Then run `/mcp` in Claude Code, choose **louvain** and pick **Authenticate**. Your browser opens Louvain's approval page.
 
-If you already added Louvain by hand, remove that entry with `claude mcp remove louvain`, so that Claude sees one set of Louvain tools, not two.
+If you already added Louvain by hand as a server, remove that entry, so that Claude sees one set of Louvain tools, not two.
 
 ### Approving the connection
 
 Louvain's approval page states what the connection may do:
 
 - **Read.** It reads exactly what you can read. It cannot see your colleagues' sources, change workspace options, invite anyone, or act with your role, even if you are an owner.
-- **Make changes for you** is optional and **off unless you turn it on**. With it, Claude can work as you, labelled as an AI agent, in your private *Saved by agents* space and in spaces you edit whose admin hasn't blocked agents:
+- **Make changes for you** is optional and **off unless you turn it on**. With it, Claude can work as you, labelled as an agent, in your private *Saved by agents* space and in spaces you edit whose admin hasn't blocked agents:
   - save, copy, move and rename files and folders, and save new versions of files, with earlier versions kept;
   - post in a file's discussion and change your plate;
   - delete empty folders and files only agents wrote, which stay in Recently deleted for 30 days.
@@ -65,7 +62,7 @@ The connection lasts 30 days, then Louvain asks you to approve again. It ends at
 
 This plugin points at the hosted service, `louvain.ai`. For your own deployment, connect Claude to your server directly instead, using your server's address followed by `/api/mcp`:
 
-- **Claude Code:** add it with `claude mcp add` as an HTTP server named `louvain`.
+- **Claude Code:** add it as an HTTP server named `louvain`.
 - **Claude (web, desktop):** add it as a custom connector under **Connectors**.
 
 ## Privacy: what this plugin runs, sends and stores
@@ -87,7 +84,7 @@ Read Louvain's [privacy policy](https://louvain.ai/privacy). Privacy questions: 
 ## Disconnecting
 
 - In Louvain: **Connections → Agents → Disconnect**. It takes effect immediately.
-- In Claude Code: `/mcp`, then **Clear authentication**, or `claude plugin uninstall louvain`.
+- In Claude Code: `/mcp`, then **Clear authentication**, or remove the plugin under `/plugin`.
 - In Claude: **Customize → Plugins**, then remove Louvain.
 
 ## Support

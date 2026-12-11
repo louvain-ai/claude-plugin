@@ -5,6 +5,10 @@ People stay on a version until it changes, so every release raises it.
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-11
+
+- The main page describes each Claude Code step in words, to meet the directory's text policy.
+
 ## [1.0.4] - 2026-12-11
 
 - Meets the directory's text policy: maintainer notes and release steps leave the plugin, the privacy notes join the main page, and the manifests carry no email address or schema address.
