@@ -49,14 +49,57 @@ If you already added Louvain by hand as a server, remove that entry, so that Cla
 Louvain's approval page states what the connection may do:
 
 - **Read.** It reads exactly what you can read. It cannot see your colleagues' sources, change workspace options, invite anyone, or act with your role, even if you are an owner.
-- **Make changes for you** is optional and **off unless you turn it on**. With it, Claude can work as you, labelled as an agent, in your private *Saved by agents* space and in spaces you edit whose admin hasn't blocked agents:
-  - save, copy, move and rename files and folders, and save new versions of files, with earlier versions kept;
-  - post in a file's discussion and change your plate;
-  - delete empty folders and files only agents wrote, which stay in Recently deleted for 30 days.
-
-  Moving something to another space changes who can read it. Claude can't share anything, change who a space is shared with, delete a space or a file a person wrote, or delete anything for good. Claude asks you before each change it makes in Louvain.
+- **Make changes for you** is optional and **off unless you turn it on**. Without it, Claude can only read. With it, Claude can use the tools listed under [What the tools can send, share, delete or record](#what-the-tools-can-send-share-delete-or-record), as you and labelled as an agent. Claude asks you before each change it makes in Louvain.
 
 The connection lasts 30 days, then Louvain asks you to approve again. It ends at once when you disconnect it, when you leave the workspace, or when an administrator ends it.
+
+## What the tools can send, share, delete or record
+
+Louvain's server at `https://louvain.ai/api/mcp` comes with this plugin. All of the tools below need **Make changes for you**. Claude uses one only when you ask for it. None of them can pay for anything.
+
+**Send or post**
+
+- **Email and Slack messages.** Claude can draft an email from your mailbox, a Slack direct message or a post in a Slack channel you are in. Claude cannot send it: the draft waits in Louvain, and only you can send or discard it there.
+- **Comments.** Claude can post a comment in the discussion on a file in a space you edit. Everyone who reads that space sees it, marked as written by an AI agent for you.
+- **Agenda suggestions.** Claude can suggest an agenda item for a meeting. The meeting's colleagues see it as your suggestion, and the organiser accepts or declines it.
+
+**Share or change who can read something**
+
+- **Meetings.** Claude can share one of your own recorded meetings with one colleague in your workspace, or stop sharing it. This takes effect at once.
+- **Spaces.** Claude can create a space. A private one only you can read; a shared one only if you are a workspace admin.
+- **Moving files.** Claude can move files and folders into another space you edit. The people who can read that space can then read them.
+- **Sharing a file or space, or deleting a space.** Claude can only prepare these. You confirm or discard them in Louvain.
+
+**Delete**
+
+- **Files and folders.** Claude can delete empty folders, and files that only agents wrote. Both stay in *Recently deleted* for 30 days. Claude cannot delete a file a person wrote, or a space.
+- **Louvain's memory of you.** At your request, Claude can erase things Louvain remembers about you. This is permanent.
+- **Your agents.** Claude can archive one of your custom agents, which pauses it. It is not deleted.
+
+**Record meetings**
+
+- Claude can send Lou, Louvain's notetaker, to one of your own calendar meetings that has a Zoom, Google Meet or Microsoft Teams link. Claude can also bring Lou in to a call now, call it off, or set a rule so Lou joins your meetings on its own.
+- Lou joins the call as a participant and records the audio. The recording belongs to you in Louvain. See [What people in a recorded call are told](#what-people-in-a-recorded-call-are-told).
+
+**Everything else** stays in spaces you can edit and in your own Louvain:
+
+- saving, copying, renaming and tagging files;
+- saving new versions of a file, with every earlier version kept;
+- changing your plate and your meetings' action items;
+- making custom agents, which start paused until you switch them on in Louvain.
+
+## What people in a recorded call are told
+
+When Lou records a call, the other people in it are told in these ways:
+
+- **They see Lou join.** Lou is in the participant list as *Lou · Louvain notetaker*, or the name your workspace gave it.
+- **Lou posts a message in the call's chat when it arrives,** saying it is taking notes and who for. There is one exception: when the person who sent Lou has used up their Ask allowance, Lou posts nothing in the chat. People can still see Lou in the participant list.
+- **The platform's own notice still shows.** Where Zoom, Meet or Teams shows its own "this meeting is being recorded" notice, that notice still appears.
+- **Anyone can see Lou there for the whole call,** and the host can remove it like any other participant.
+
+Lou records audio only, never video. It leaves when everyone else has left, or after three hours.
+
+Before you send Lou, make sure everyone in the call knows it will be recorded. Some places require everyone's consent first. That is your responsibility and your workspace's. Louvain's [recording guide](https://louvain.ai/docs/recording-meetings) says more.
 
 ### Self-hosted Louvain
 

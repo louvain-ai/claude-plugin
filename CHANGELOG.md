@@ -5,6 +5,10 @@ People stay on a version until it changes, so every release raises it.
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-13
+
+- The main page says in plain words what the server's tools can send, share, delete and record, and what people in a call Lou records are told. It no longer says Claude can't share anything or delete anything for good: it can share your own recorded meeting with a colleague, and erase what Louvain remembers about you.
+
 ## [1.0.5] - 2026-12-11
 
 - The main page describes each Claude Code step in words, to meet the directory's text policy.
