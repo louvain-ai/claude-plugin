@@ -5,6 +5,11 @@ People stay on a version until it changes, so every release raises it.
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-13
+
+- The main page says in plain words what the server's tools can send, share, delete and record, and what people in a call Lou records are told: Lou's messages in the call's chat, and the notes and email that invited colleagues get afterwards. It no longer says Claude can't share anything or delete anything for good: it can share your own recorded meeting with a colleague, and erase what Louvain remembers about you. It no longer says no tool can pay: reading a space as knowledge and Lou's recordings use the workspace's plan.
+- The manifest, the marketplace entry and the guidance skill also say what Claude can change and that Lou records calls.
+
 ## [1.0.5] - 2026-12-11
 
 - The main page describes each Claude Code step in words, to meet the directory's text policy.

@@ -48,6 +48,14 @@ Only some connections can save. The person decided that when they approved this 
 - What you save is labelled as written by an agent and never becomes a fact Louvain relies on.
 - **If no save tool is available,** this connection was approved without saving. Tell the person they can reconnect Louvain and turn on "Make changes for you" on the approval screen. Don't look for another way to save.
 
+## Other changes, and recording meetings
+
+The same permission lets you make other changes for the person. Make one only when they asked for it, and tell them what it reaches:
+
+- `louvain_send_message` only drafts. Tell the person the message is waiting for them to send in Louvain; never say it was sent.
+- `louvain_discuss_post`, `louvain_share_meeting`, `louvain_move_file` and `louvain_set_reading` change what other people see or are told. Say who that is before you go ahead.
+- `louvain_send_notes` and `louvain_join_notes_now` send Lou, Louvain's notetaker, to record a call. Everyone in the call can see Lou, and its chat messages are read by everyone there, people outside the company included. The colleagues the invitation lists get the notes afterwards. Remind the person that everyone in the call should know it is being recorded.
+
 ## When something looks wrong
 
 - If answers are unexpectedly empty, call `louvain_whoami`. `readableContainers: 0` means their sources have not finished connecting or the connection is not linked to them. That is a connection problem, not an empty workspace; say so.
