@@ -8,7 +8,7 @@
     {
       "name": "louvain",
       "source": "./",
-      "description": "Ask your company's memory from Claude, with every answer checked against the source that states it."
+      "description": "Ask your company's memory from Claude, with every answer checked against the source that states it. With your permission it can also draft messages, post comments, move and delete files, share your own meeting recordings, and send a visible notetaker to record your calls."
     }
   ]
 }
